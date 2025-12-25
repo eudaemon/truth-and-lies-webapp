@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth & Lies Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div id="setup-screen" class="screen active">
+            <h1 data-translate="game-title">Truth & Lies Game</h1>
+            <div class="setup-form">
+                <div class="input-group">
+                    <label for="language-select" data-translate="language-label">Language:</label>
+                    <select id="language-select">
+                        <option value="en">English</option>
+                        <option value="ko" selected>한국어 (Korean)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="player-count" data-translate="player-count-label">Number of Players:</label>
+                    <input type="number" id="player-count" min="3" max="10" value="3">
+                    <small data-translate="min-players-note">Minimum 3 players required</small>
+                </div>
+                <div class="input-group">
+                    <label for="session-count" data-translate="session-count-label">Number of Sessions:</label>
+                    <input type="number" id="session-count" min="1" max="20" value="5">
+                </div>
+                <div class="input-group" id="same-members-group" style="display: none;">
+                    <label>
+                        <input type="checkbox" id="same-members-checkbox">
+                        <span data-translate="same-members-label">Use the same members as previous game</span>
+                    </label>
+                </div>
+                <button id="start-game" class="btn primary" data-translate="start-game-btn">Start Game</button>
+            </div>
+        </div>
+
+        <div id="disclaimer-screen" class="screen">
+            <h2 data-translate="disclaimer-title">Game Disclaimer</h2>
+            <div class="disclaimer-text">
+                <p>⚠️ <strong data-translate="important-notice">Important Notice</strong></p>
+                <p data-translate="disclaimer-text">Lying is generally wrong, but for the duration of this game, we're making an exception—you are free to lie until the game ends.</p>
+                <p data-translate="disclaimer-fun">Have fun and may the best deceiver win! 😈</p>
+            </div>
+            <button id="accept-disclaimer" class="btn primary" data-translate="accept-disclaimer-btn">I Understand - Continue</button>
+        </div>
+
+        <div id="nickname-screen" class="screen">
+            <h2 data-translate="nickname-title">Enter Player Nicknames</h2>
+            <div id="nickname-form">
+                <div class="input-group">
+                    <label id="nickname-label">Player 1, enter your nickname:</label>
+                    <input type="text" id="nickname-input" data-translate-placeholder="nickname-placeholder" placeholder="Enter nickname" maxlength="20">
+                    <button id="submit-nickname" class="btn primary" data-translate="submit-btn">Submit</button>
+                </div>
+                <div id="players-list">
+                    <h3 data-translate="players-joined">Players Joined:</h3>
+                    <ul id="players-ul"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div id="session-header">
+                <h2><span data-translate="session">Session</span> <span id="current-session">1</span> <span data-translate="of">of</span> <span id="total-sessions">5</span></h2>
+                <div id="scoreboard">
+                    <h3 data-translate="scoreboard">Scoreboard</h3>
+                    <div id="scores"></div>
+                </div>
+            </div>
+
+            <div id="question-selection" class="game-phase">
+                <h3 data-translate="select-question">Select a Question</h3>
+                <select id="question-dropdown">
+                    <option value="" data-translate="choose-question">Choose a question...</option>
+                </select>
+                <div class="custom-question">
+                    <input type="text" id="custom-question-input" data-translate-placeholder="custom-question-placeholder" placeholder="Or create your own question">
+                    <button id="add-question" class="btn secondary" data-translate="add-question-btn">Add Question</button>
+                </div>
+                <button id="confirm-question" class="btn primary" data-translate="confirm-question-btn" disabled>Confirm Question</button>
+            </div>
+
+            <div id="answer-collection" class="game-phase hidden">
+                <h3 id="current-question-display"></h3>
+                <div class="answer-form">
+                    <label id="answer-label">Player 1, enter your answer:</label>
+                    <input type="text" id="answer-input" data-translate-placeholder="answer-placeholder" placeholder="Enter your answer" maxlength="50">
+                    <button id="submit-answer" class="btn primary" data-translate="submit-btn">Submit Answer</button>
+                </div>
+                <div id="answers-status">
+                    <p><span data-translate="answers-collected">Answers collected:</span> <span id="answers-count">0</span> / <span id="total-players">3</span></p>
+                </div>
+            </div>
+
+            <div id="discussion-phase" class="game-phase hidden">
+                <h3 data-translate="discussion-phase">Discussion Phase</h3>
+                <div class="question-reminder">
+                    <p><strong data-translate="question-label">Question:</strong> <span id="question-reminder"></span></p>
+                </div>
+                <div class="selected-answer">
+                    <p><span data-translate="selected-answer-text">The selected answer for this round is:</span> <strong id="displayed-answer"></strong></p>
+                    <p data-translate="convince-others">Everyone must now convince others that this is their answer!</p>
+                    <p data-translate="truth-lie-reminder">Remember: Only one person is telling the truth, everyone else should lie convincingly.</p>
+                </div>
+                <button id="start-voting" class="btn primary" data-translate="ready-vote-btn">Ready to Vote</button>
+            </div>
+
+            <div id="voting-phase" class="game-phase hidden">
+                <h3 data-translate="voting-time">Voting Time</h3>
+                <div class="voting-form">
+                    <label id="voting-label">Player 1, who do you think is telling the truth? Or who told the story most plausibly except you?</label>
+                    <select id="voting-dropdown">
+                        <option value="" data-translate="choose-player">Choose a player...</option>
+                    </select>
+                    <button id="submit-vote" class="btn primary" data-translate="submit-vote-btn" disabled>Submit Vote</button>
+                </div>
+                <div id="voting-status">
+                    <p><span data-translate="votes-cast">Votes cast:</span> <span id="votes-count">0</span> / <span id="total-voters">3</span></p>
+                </div>
+            </div>
+
+            <div id="results-phase" class="game-phase hidden">
+                <h3 data-translate="session-results">Session Results</h3>
+                <div id="session-results"></div>
+                <button id="next-session" class="btn primary" data-translate="next-session-btn">Next Session</button>
+            </div>
+        </div>
+
+        <div id="final-screen" class="screen">
+            <h2 data-translate="game-over">Game Over!</h2>
+            <div id="final-results">
+                <h3 data-translate="final-scoreboard">Final Scoreboard</h3>
+                <div id="final-scores"></div>
+                <div id="winner-announcement"></div>
+            </div>
+            <button id="new-game" class="btn primary" data-translate="new-game-btn">Start New Game</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
